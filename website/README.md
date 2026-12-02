@@ -13,4 +13,6 @@ pnpm run build    # static site in dist/client
 - The product name and repository come from `app/src/config.ts` through `src/site.ts`; don't hard-code them.
 - Add shadcn components with `pnpm dlx shadcn@latest add <name>`; they land in `src/components/ui/`.
 - Brand assets in `public/` are copies from `docs/brand/`.
-- Deploy `dist/client` to any static host.
+- Hosting is Vercel, project `elegant-website`. The project's Root Directory is the repository root, because the site imports `app/src/config.ts` and `app/package.json`; `vercel.json` at the root runs the install and build inside `website/` with pnpm 12.4.1 (the version the lockfile needs; Vercel's default pnpm rejects it) and serves `website/dist/client`. Deploy from the repo root with `vercel deploy --prod`. Production: https://elegant-website-lyart.vercel.app.
+- Automatic deploys on push are not set up yet: the Vercel project isn't connected to the GitHub repository (the Git connection failed during linking).
+- The site has no custom domain yet, so it lives at the default `*.vercel.app` root. Its absolute paths (`/screenshots/…`, `/favicon.svg`, `og:image`) depend on that; a project subpath would need a base path first.
